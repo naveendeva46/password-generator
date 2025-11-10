@@ -1,0 +1,61 @@
+import random
+import string
+
+
+def generate_password(length=12, use_digits=True, use_special=True):
+    """Generates a random password based on given options."""
+    
+    
+    characters = string.ascii_letters
+    
+    
+    if use_digits:
+        characters += string.digits
+    
+
+    if use_special:
+        characters += string.punctuation
+    
+    password = ''.join(random.choice(characters) for _ in range(length))
+    return password
+
+
+def password_strength(password):
+    """Evaluate password strength based on length and diversity."""
+    score = 0
+    
+    if len(password) >= 8:
+        score += 1
+    if any(c.islower() for c in password):
+        score += 1
+    if any(c.isupper() for c in password):
+        score += 1
+    if any(c.isdigit() for c in password):
+        score += 1
+    if any(c in string.punctuation for c in password):
+        score += 1
+
+    if score <= 2:
+        return "Weak"
+    elif score == 3 or score == 4:
+        return "Moderate"
+    else:
+        return "Strong"
+
+
+def main():
+    print
+    length = int(input("Enter password length (e.g., 12): "))
+    use_digits = input("Include digits? (y/n): ").lower() == 'y'
+    use_special = input("Include special characters? (y/n): ").lower() == 'y'
+    
+    
+    password = generate_password(length, use_digits, use_special)
+    
+    print("\nGenerated Password:", password)
+    print("Password Strength:", password_strength(password))
+    print("===============================")
+
+
+if __name__ == "__main__":
+    main()
